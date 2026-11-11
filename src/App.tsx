@@ -1,4 +1,7 @@
 import {useState} from "react";
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from '@/components/ui/card'
 
 type Gasto = {
     nome: string
@@ -18,28 +21,40 @@ function App() {
     }
 
     return (
-        <>
-            <form onSubmit={handleSubmit}>
-                <input
+        <div className="mx-auto max-w-xl p-6">
+            <h1 className="mb-6 text-2xl font-bold">Controle de Gastos</h1>
+
+            <form onSubmit={handleSubmit} className="flex gap-2">
+                <Input
                     type="text"
-                    placeholder="Buscar gasto..."
+                    placeholder="Descrição..."
                     value={termo}
                     onChange={(e) => setTermo(e.target.value)}
                 />
-                <input
+                <Input
                     type="number"
                     step="0.01"
-                    placeholder="Valor..."
+                    placeholder="Valor"
+                    className="w-32"
                     value={valor}
                     onChange={(e) => setValor(e.target.value)}
                 />
-                <button type="submit">Adicionar</button>
+                <Button type="submit">Adicionar</Button>
             </form>
-            // Trocar key de index por um index próprio depois que colocarmos a função de remover.
-            {listaGasto.map((gasto: Gasto, index: number) => (
-                <li key={index}>{gasto.nome}, R${gasto.valor}</li>
-            ))}
-        </>
+
+            <div className="mt-6 flex flex-col gap-2">
+                {listaGasto.map((gasto, index) => (
+                    <Card key={index}>
+                        <CardContent className="flex items-center justify-between">
+                            <span>{gasto.nome}</span>
+                            <span className="font-medium">
+                {gasto.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+              </span>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        </div>
     )
 }
 
