@@ -2,8 +2,10 @@ import {useState} from "react";
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from '@/components/ui/card'
+import { Trash2 } from 'lucide-react'
 
 type Gasto = {
+    id: string
     nome: string
     valor: number
 }
@@ -15,11 +17,16 @@ function App() {
     const [listaGasto, setListaGasto] = useState<Gasto[]>([]);
 
     function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-        const novoGasto = { nome: termo, valor: Number(valor) }
+        const novoGasto = { id: crypto.randomUUID(), nome: termo, valor: Number(valor) }
         e.preventDefault()
         setListaGasto([...listaGasto, novoGasto]);
         setTermo('');
         setValor('');
+    }
+
+    function removerGasto(id: string) {
+        const newListaGasto = listaGasto.filter((g: Gasto) => g.id !== id);
+        setListaGasto(newListaGasto);
     }
 
     return (
@@ -45,13 +52,23 @@ function App() {
             </form>
 
             <div className="mt-6 flex flex-col gap-2">
-                {listaGasto.map((gasto, index) => (
-                    <Card key={index}>
+                {listaGasto.map((gasto) => (
+                    <Card key={gasto.id}>
                         <CardContent className="flex items-center justify-between">
                             <span>{gasto.nome}</span>
-                            <span className="font-medium">
-                {gasto.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
-              </span>
+                            <div className="flex items-center gap-2">
+      <span className="font-medium">
+        {gasto.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+      </span>
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={() => removerGasto(gasto.id)}
+                                    aria-label="Remover gasto"
+                                >
+                                    <Trash2 className="text-red-500" />
+                                </Button>
+                            </div>
                         </CardContent>
                     </Card>
                 ))}
