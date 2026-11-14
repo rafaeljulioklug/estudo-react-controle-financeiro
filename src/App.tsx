@@ -56,7 +56,10 @@ function App() {
                     </Card>
                 ))}
             </div>
-            <span>Total: {listaGasto.reduce((soma, itemAtual) => soma + itemAtual.valor, 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+            <div className="mt-4 flex justify-between font-medium">
+                <span>Total: {listaGasto.reduce((soma, itemAtual) => soma + itemAtual.valor, 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+                <span>Quantidade: {listaGasto.length}</span>
+            </div>
         </div>
     )
 }
