@@ -18,6 +18,8 @@ function App() {
         const novoGasto = { nome: termo, valor: Number(valor) }
         e.preventDefault()
         setListaGasto([...listaGasto, novoGasto]);
+        setTermo('');
+        setValor('');
     }
 
     return (
