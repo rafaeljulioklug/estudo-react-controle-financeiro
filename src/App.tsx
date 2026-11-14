@@ -56,7 +56,7 @@ function App() {
                     </Card>
                 ))}
             </div>
-            <span>Total: R${listaGasto.reduce((soma, itemAtual) => soma + itemAtual.valor, 0)}</span>
+            <span>Total: {listaGasto.reduce((soma, itemAtual) => soma + itemAtual.valor, 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
         </div>
     )
 }
