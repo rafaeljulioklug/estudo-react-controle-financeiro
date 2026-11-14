@@ -56,6 +56,7 @@ function App() {
                     </Card>
                 ))}
             </div>
+            <span>Total: R${listaGasto.reduce((soma, itemAtual) => soma + itemAtual.valor, 0)}</span>
         </div>
     )
 }
