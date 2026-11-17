@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# Controle de Gastos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação de controle de gastos pessoais feita em React, criada como projeto de estudo e portfólio.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Adicionar um gasto com descrição, valor e autor
+- Listar os gastos lançados
+- Remover um gasto da lista
+- Filtrar os lançamentos por autor
+- Ver o total (em reais) e a quantidade de gastos, de acordo com o filtro selecionado
 
-## React Compiler
+  <img width="613" height="275" alt="Screenshot 2026-11-17 at 16 14 28" src="https://github.com/user-attachments/assets/332446c9-e330-4b76-869b-6f16713d3a4c" />
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+## Tecnologias
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/) (Input, Button, Card e Select)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Como rodar o projeto
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Pré-requisito: ter o [Node.js](https://nodejs.org/) instalado.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# clonar o repositório
+git clone https://github.com/rafaeljulioklug/estudo-react-controle-financeiro.git
 
+# entrar na pasta do projeto
+cd estudo-react-controle-financeiro
+
+# instalar as dependências
+npm install
+
+# iniciar o servidor de desenvolvimento
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Depois, abra no navegador o endereço que aparecer no terminal.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Como funciona
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Os gastos ficam guardados no estado do React (`useState`), então **os dados são perdidos ao recarregar a página**.
+- A lista exibida é calculada a partir da lista completa e do autor selecionado no filtro, sem alterar os dados originais.
 
-```
+## Próximos passos
+
+- [ ] Salvar os gastos (localStorage ou banco de dados)
+- [ ] Editar um gasto já lançado
+- [ ] Adicionar categorias
+- [ ] Gerar um resumo por autor
+
+## Autor
+
+Feito por Rafael, como parte dos estudos de React.
