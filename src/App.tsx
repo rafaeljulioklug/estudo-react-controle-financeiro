@@ -18,12 +18,19 @@ type Gasto = {
     autor: string
 }
 
+const autores = ['Rafael', 'Alice']
+
 function App() {
 
     const [termo, setTermo] = useState('');
-    const [valor, setValor] = useState('')
+    const [valor, setValor] = useState('');
     const [listaGasto, setListaGasto] = useState<Gasto[]>([]);
-    const [nomeAutor, setNomeAutor] = useState('')
+    const [nomeAutor, setNomeAutor] = useState('');
+    const [filtroAutor, setFiltroAutor] = useState('Todos');
+
+    const gastosFiltrados = filtroAutor === 'Todos'
+        ? listaGasto
+        : listaGasto.filter((g) => g.autor === filtroAutor)
 
     function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault()
@@ -44,6 +51,7 @@ function App() {
         <div className="mx-auto max-w-xl p-6">
             <h1 className="mb-6 text-2xl font-bold">Controle de Gastos</h1>
 
+            {/*Adicionar lançamento*/}
             <form onSubmit={handleSubmit} className="flex gap-2">
                 <Input
                     type="text"
@@ -64,15 +72,36 @@ function App() {
                         <SelectValue placeholder="Autor" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="Rafael">Rafael</SelectItem>
-                        <SelectItem value="Alice">Alice</SelectItem>
+                        {autores.map((autor) => (
+                            <SelectItem key={autor} value={autor}>
+                                {autor}
+                            </SelectItem>
+                        ))}
                     </SelectContent>
                 </Select>
                 <Button type="submit">Adicionar</Button>
             </form>
 
+            {/*Filtrar por autor*/}
+            <div className="mt-6">
+                <Select value={filtroAutor} onValueChange={setFiltroAutor}>
+                    <SelectTrigger className="w-40">
+                        <SelectValue placeholder="Filtrar por autor" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="Todos">Todos</SelectItem>
+                        {autores.map((autor) => (
+                            <SelectItem key={autor} value={autor}>
+                                {autor}
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+            </div>
+
+            {/*Lista de lançamentos*/}
             <div className="mt-6 flex flex-col gap-2">
-                {listaGasto.map((gasto) => (
+                {gastosFiltrados.map((gasto) => (
                     <Card key={gasto.id}>
                         <CardContent className="flex items-center justify-between">
                             <span>{gasto.nome} <span className="text-sm text-gray-500">({gasto.autor})</span></span>
@@ -94,8 +123,8 @@ function App() {
                 ))}
             </div>
             <div className="mt-4 flex justify-between font-medium">
-                <span>Total: {listaGasto.reduce((soma, itemAtual) => soma + itemAtual.valor, 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
-                <span>Quantidade: {listaGasto.length}</span>
+                <span>Total: {gastosFiltrados.reduce((soma, itemAtual) => soma + itemAtual.valor, 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+                <span>Quantidade: {gastosFiltrados.length}</span>
             </div>
         </div>
     )
