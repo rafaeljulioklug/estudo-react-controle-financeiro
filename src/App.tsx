@@ -3,11 +3,19 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from '@/components/ui/card'
 import { Trash2 } from 'lucide-react'
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select"
 
 type Gasto = {
     id: string
     nome: string
     valor: number
+    autor: string
 }
 
 function App() {
@@ -15,13 +23,16 @@ function App() {
     const [termo, setTermo] = useState('');
     const [valor, setValor] = useState('')
     const [listaGasto, setListaGasto] = useState<Gasto[]>([]);
+    const [nomeAutor, setNomeAutor] = useState('')
 
-    function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-        const novoGasto = { id: crypto.randomUUID(), nome: termo, valor: Number(valor) }
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault()
+        if (!nomeAutor) return
+        const novoGasto = { id: crypto.randomUUID(), nome: termo, valor: Number(valor), autor: nomeAutor }
         setListaGasto([...listaGasto, novoGasto]);
         setTermo('');
         setValor('');
+        setNomeAutor('');
     }
 
     function removerGasto(id: string) {
@@ -48,6 +59,15 @@ function App() {
                     value={valor}
                     onChange={(e) => setValor(e.target.value)}
                 />
+                <Select value={nomeAutor} onValueChange={setNomeAutor}>
+                    <SelectTrigger className="w-32">
+                        <SelectValue placeholder="Autor" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="Rafael">Rafael</SelectItem>
+                        <SelectItem value="Alice">Alice</SelectItem>
+                    </SelectContent>
+                </Select>
                 <Button type="submit">Adicionar</Button>
             </form>
 
@@ -55,7 +75,7 @@ function App() {
                 {listaGasto.map((gasto) => (
                     <Card key={gasto.id}>
                         <CardContent className="flex items-center justify-between">
-                            <span>{gasto.nome}</span>
+                            <span>{gasto.nome} <span className="text-sm text-gray-500">({gasto.autor})</span></span>
                             <div className="flex items-center gap-2">
       <span className="font-medium">
         {gasto.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
