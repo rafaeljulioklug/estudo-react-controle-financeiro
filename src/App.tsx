@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState, useEffect, type FormEvent} from "react";
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from '@/components/ui/card'
@@ -20,11 +20,21 @@ type Gasto = {
 
 const autores = ['Rafael', 'Alice']
 
+const STORAGE_KEY = '@controleDeGasto';
+
 function App() {
 
     const [termo, setTermo] = useState('');
     const [valor, setValor] = useState('');
-    const [listaGasto, setListaGasto] = useState<Gasto[]>([]);
+    const [listaGasto, setListaGasto] = useState<Gasto[]>(()=>{
+        try{
+            const saved = localStorage.getItem(STORAGE_KEY);
+            return saved ? JSON.parse(saved) : [];
+        }catch(error){
+            console.error("Erro ao ler gastos do localStorage:", error);
+            return [];
+        }
+    });
     const [nomeAutor, setNomeAutor] = useState('');
     const [filtroAutor, setFiltroAutor] = useState('Todos');
 
@@ -32,7 +42,7 @@ function App() {
         ? listaGasto
         : listaGasto.filter((g) => g.autor === filtroAutor)
 
-    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    function handleSubmit(e:FormEvent<HTMLFormElement>) {
         e.preventDefault()
         if (!nomeAutor) return
         const novoGasto = { id: crypto.randomUUID(), nome: termo, valor: Number(valor), autor: nomeAutor }
@@ -46,6 +56,14 @@ function App() {
         const newListaGasto = listaGasto.filter((g: Gasto) => g.id !== id);
         setListaGasto(newListaGasto);
     }
+
+    useEffect(() => {
+        try{
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(listaGasto));
+        }catch (error) {
+            console.error("Erro ao salvar gasto no localStorage:", error);
+        }
+    }, [listaGasto]);
 
     return (
         <div className="mx-auto max-w-xl p-6">
