@@ -10,13 +10,15 @@ Aplicação de controle de gastos pessoais feita em React, criada como projeto d
 - Filtrar os lançamentos por autor
 - Ver o total (em reais) e a quantidade de gastos, de acordo com o filtro selecionado
 
+  <img width="613" height="275" alt="Screenshot 2026-11-17 at 16 14 28" src="https://github.com/user-attachments/assets/332446c9-e330-4b76-869b-6f16713d3a4c" />
+
+
 ## Tecnologias
 
 - [React](https://react.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [shadcn/ui](https://ui.shadcn.com/) (Input, Button, Card e Select)
-- [Lucide React](https://lucide.dev/) (ícones)
 
 ## Como rodar o projeto
 
@@ -24,7 +26,7 @@ Pré-requisito: ter o [Node.js](https://nodejs.org/) instalado.
 
 ```bash
 # clonar o repositório
-git clone <url-do-repositorio>
+git clone https://github.com/rafaeljulioklug/estudo-react-controle-financeiro.git
 
 # entrar na pasta do projeto
 cd estudo-react-controle-financeiro
