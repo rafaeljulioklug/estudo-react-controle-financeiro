@@ -47,7 +47,6 @@ Depois, abra no navegador o endereço que aparecer no terminal.
 
 ## Próximos passos
 
-- [ ] Salvar os gastos (localStorage ou banco de dados)
 - [ ] Editar um gasto já lançado
 - [ ] Adicionar categorias
 - [ ] Gerar um resumo por autor
