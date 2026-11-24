@@ -10,6 +10,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
+import { EditarGastoModal } from "./EditarGastoModal";
 
 type Gasto = {
     id: string
@@ -56,6 +57,11 @@ function App() {
         const newListaGasto = listaGasto.filter((g: Gasto) => g.id !== id);
         setListaGasto(newListaGasto);
     }
+
+    function editarGasto(id: string, nome: string, valor: number, autor: string) {
+        setListaGasto((listaAnterior) => listaAnterior.map((gasto) => gasto.id === id ? {...gasto, nome, valor, autor} : gasto));
+    }
+
 
     useEffect(() => {
         try{
@@ -135,6 +141,8 @@ function App() {
                                 >
                                     <Trash2 className="text-red-500" />
                                 </Button>
+
+                                <EditarGastoModal gasto={gasto} onSalvar={editarGasto} autores={autores} />
                             </div>
                         </CardContent>
                     </Card>
