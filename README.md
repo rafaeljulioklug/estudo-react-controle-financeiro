@@ -42,7 +42,7 @@ Depois, abra no navegador o endereço que aparecer no terminal.
 
 ## Como funciona
 
-- Os gastos ficam guardados no estado do React (`useState`), então **os dados são perdidos ao recarregar a página**.
+- Os gastos ficam guardados no localStorage do navegador, então permanecem entre sessões.
 - A lista exibida é calculada a partir da lista completa e do autor selecionado no filtro, sem alterar os dados originais.
 
 ## Próximos passos
