@@ -8,6 +8,7 @@ Aplicação de controle de gastos pessoais feita em React, criada como projeto d
 - Listar os gastos lançados
 - Remover um gasto da lista
 - Filtrar os lançamentos por autor
+- Editar o gasto
 - Ver o total (em reais) e a quantidade de gastos, de acordo com o filtro selecionado
 
   <img width="613" height="275" alt="Screenshot 2026-11-17 at 16 14 28" src="https://github.com/user-attachments/assets/332446c9-e330-4b76-869b-6f16713d3a4c" />
@@ -47,7 +48,6 @@ Depois, abra no navegador o endereço que aparecer no terminal.
 
 ## Próximos passos
 
-- [ ] Editar um gasto já lançado
 - [ ] Adicionar categorias
 - [ ] Gerar um resumo por autor
 
