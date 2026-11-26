@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +37,14 @@ export function EditarGastoModal({ gasto, onSalvar, autores }: EditarGastoModalP
     const [nome, setNome] = useState(gasto.nome);
     const [valor, setValor] = useState(String(gasto.valor));
     const [autor, setAutor] = useState(gasto.autor);
+
+    useEffect(() => {
+        if (open) {
+            setNome(gasto.nome);
+            setValor(String(gasto.valor));
+            setAutor(gasto.autor);
+        }
+    }, [open, gasto]);
 
     function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
