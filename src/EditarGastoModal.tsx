@@ -18,17 +18,19 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
+import { categorias } from '@/constants/categorias';
 
 interface Gasto {
     id: string;
     nome: string;
     valor: number;
     autor: string;
+    categoriaId: string
 }
 
 interface EditarGastoModalProps {
     gasto: Gasto;
-    onSalvar: (id: string, nome: string, valor: number, autor: string) => void;
+    onSalvar: (id: string, nome: string, valor: number, autor: string, categoriaId: string) => void;
     autores: string[];
 }
 
@@ -37,18 +39,20 @@ export function EditarGastoModal({ gasto, onSalvar, autores }: EditarGastoModalP
     const [nome, setNome] = useState(gasto.nome);
     const [valor, setValor] = useState(String(gasto.valor));
     const [autor, setAutor] = useState(gasto.autor);
+    const [categoriaId, setCategoriaId] = useState(gasto.categoriaId);
 
     useEffect(() => {
         if (open) {
             setNome(gasto.nome);
             setValor(String(gasto.valor));
             setAutor(gasto.autor);
+            setCategoriaId(gasto.categoriaId);
         }
     }, [open, gasto]);
 
     function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
-        onSalvar(gasto.id, nome, Number(valor), autor);
+        onSalvar(gasto.id, nome, Number(valor), autor, categoriaId);
         setOpen(false); // Fecha o popup após salvar
     }
 
@@ -107,6 +111,26 @@ export function EditarGastoModal({ gasto, onSalvar, autores }: EditarGastoModalP
                                 </SelectContent>
                             </Select>
                         </div>
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label>Categoria</Label>
+
+                        <Select value={categoriaId} onValueChange={setCategoriaId}>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Selecione uma categoria">
+                                    {categorias.find((c) => c.id === categoriaId)?.nome}
+                                </SelectValue>
+                            </SelectTrigger>
+
+                            <SelectContent>
+                                {categorias.map((categoria) => (
+                                    <SelectItem key={categoria.id} value={categoria.id}>
+                                        {categoria.nome}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     </div>
 
                     <DialogFooter>
